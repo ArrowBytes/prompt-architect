@@ -1,41 +1,44 @@
-# ⚡ Prompt Architect
+# Prompt Architect
 
-**Live demo → [prompt-architect-eta.vercel.app](https://prompt-architect-eta.vercel.app/)**
+**Turn a rough idea into a structured, ready-to-use prompt for text, image and video AI models.**
 
-Prompt Architect turns a rough idea into a well-structured, ready-to-use prompt for **text, image or video** AI models. It applies proven prompt-engineering frameworks (persona, context, task, constraints and format for text; subject, style, lighting and camera for images and video) so users get better results from any LLM or generative model.
+![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white)
+![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=flat-square&logo=openai&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
 
-![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
-![React](https://img.shields.io/badge/React-19-20232A?logo=react&logoColor=61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-Auth%20%2B%20Postgres-3FCF8E?logo=supabase&logoColor=white)
-![OpenAI](https://img.shields.io/badge/OpenAI-gpt--4o--mini-412991?logo=openai&logoColor=white)
-![Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-000000?logo=vercel&logoColor=white)
+**[Live demo →](https://prompt-architect-eta.vercel.app/)**
 
 ---
 
+## Overview
+
+Prompt Architect applies proven prompt-engineering frameworks to whatever the user types. Text prompts follow *Persona → Context → Task → Constraints → Format*; image and video prompts are built from subject, style, lighting and camera direction. Users sign in, keep a history of their prompts, and can publish the best ones to a shared community feed.
+
 ## Features
 
-- **Three prompt modes**
-  - **Text:** builds a Persona → Context → Task → Constraints → Format prompt for chat models.
-  - **Image:** builds a detailed, comma-separated prompt (subject, medium, environment, lighting, camera) for tools like Midjourney or DALL·E.
-  - **Video:** builds a shot description (camera movement, action, setting, cinematography) for tools like Sora or Runway.
-- **Guided refinement:** image and video modes ask two short follow-up questions (style and mood, camera movement and pacing) and feed the answers into the generated prompt.
+- **Three modes:** text (chat models), image (Midjourney, DALL·E) and video (Sora, Runway), each with its own system prompt.
+- **Guided refinement:** image and video modes ask two follow-up questions (style and mood, camera and pacing) and work the answers into the result.
 - **Accounts:** email / password sign-up and persistent sessions with Supabase Auth.
-- **Personal history:** a slide-out drawer showing your 20 most recent prompts, with delete.
-- **Community feed:** publish any prompt to a public feed and copy prompts others have shared.
-- **Usage stats:** total prompts, most-used mode and number of prompts shared.
-- **Polished UI:** glassmorphic design, light / dark mode, colour themes per mode, ambient animations, optional click sounds and a rotating prompt-engineering tip.
+- **History:** a slide-out drawer with your 20 most recent prompts; delete any of them.
+- **Community feed:** publish a prompt publicly and copy prompts others have shared.
+- **Usage stats:** total prompts, most-used mode and prompts shared.
+- **Interface:** glassmorphic design, light / dark mode, per-mode colour themes, ambient animation, optional click sounds and rotating prompt-engineering tips.
 
-## Architecture
+## How it works
 
 ```
-Browser (Next.js App Router, React 19, Tailwind)
+Browser (Next.js App Router · React 19 · Tailwind)
    │
-   ├── POST /api/generate ──► OpenAI gpt-4o-mini   (server-side route; API key never reaches the client)
+   ├── POST /api/generate  ──►  OpenAI gpt-4o-mini
+   │     server-side; verifies the Supabase session, validates mode and input length;
+   │     the OpenAI key never reaches the client
    │
-   └── Supabase JS client ──► Supabase Auth        (sign-up, login, sessions)
-                          └─► Postgres "prompts"   (history, public feed, stats)
+   └── Supabase JS client  ──►  Supabase Auth       sign-up, login, sessions
+                           └─►  Postgres "prompts"  history, community feed, stats (row-level security)
 ```
 
 ## Tech stack
@@ -44,13 +47,19 @@ Browser (Next.js App Router, React 19, Tailwind)
 |---|---|
 | Frontend | Next.js 16 (App Router), React 19, TypeScript |
 | Styling | Tailwind CSS 4, Lucide icons |
-| Auth & database | Supabase (Auth + PostgreSQL) |
-| AI | OpenAI API (`gpt-4o-mini`) |
+| Auth & database | Supabase Auth, PostgreSQL |
+| AI | OpenAI API, `gpt-4o-mini` |
 | Hosting | Vercel |
 
-## Running locally
+## Getting started
 
-### 1. Clone and install
+### Prerequisites
+
+- Node.js 20+
+- A [Supabase](https://supabase.com) project
+- An [OpenAI API key](https://platform.openai.com/api-keys)
+
+### Installation
 
 ```bash
 git clone https://github.com/ArrowBytes/prompt-architect.git
@@ -58,9 +67,7 @@ cd prompt-architect
 npm install
 ```
 
-### 2. Environment variables
-
-Create `.env.local` in the project root:
+Create `.env.local`:
 
 ```bash
 NEXT_PUBLIC_SUPABASE_URL=your-supabase-project-url
@@ -68,9 +75,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
 OPENAI_API_KEY=your-openai-api-key
 ```
 
-### 3. Database
-
-In the Supabase SQL editor, create the `prompts` table:
+Create the `prompts` table in the Supabase SQL editor:
 
 ```sql
 create table public.prompts (
@@ -92,25 +97,23 @@ create policy "Anyone can read public prompts" on public.prompts
   for select using (is_public = true);
 ```
 
-### 4. Start the dev server
+Run the dev server and open http://localhost:3000:
 
 ```bash
 npm run dev
 ```
 
-Open http://localhost:3000.
-
 ## Project structure
 
 ```
 app/
-  page.tsx               main UI: auth, prompt builder, history drawer, community feed
-  api/generate/route.tsx server route that calls OpenAI with the mode-specific system prompt
+  page.tsx                 UI: auth, prompt builder, history drawer, community feed
+  api/generate/route.tsx   authenticated route that calls OpenAI
   layout.tsx, globals.css
 lib/
-  supabase.ts            Supabase client
+  supabase.ts              Supabase client
 ```
 
 ---
 
-Built by **Pramath Ram** · [LinkedIn](https://linkedin.com/in/pramathram)
+<sub>Built by <a href="https://github.com/ArrowBytes">Pramath Ram</a> · <a href="https://linkedin.com/in/pramathram">LinkedIn</a> · <a href="mailto:rampramath@gmail.com">Email</a></sub>
