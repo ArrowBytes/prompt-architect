@@ -8,9 +8,6 @@
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white)
 ![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=flat-square&logo=openai&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
-
-**[Live demo →](https://prompt-architect-eta.vercel.app/)**
 
 ---
 
@@ -49,7 +46,6 @@ Browser (Next.js App Router · React 19 · Tailwind)
 | Styling | Tailwind CSS 4, Lucide icons |
 | Auth & database | Supabase Auth, PostgreSQL |
 | AI | OpenAI API, `gpt-4o-mini` |
-| Hosting | Vercel |
 
 ## Getting started
 
