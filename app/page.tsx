@@ -198,7 +198,10 @@ export default function Home() {
     try {
       const response = await fetch('/api/generate', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${session.access_token}`,
+        },
         body: JSON.stringify({ prompt: input, mode, extraContext }),
       });
       const data = await response.json();
@@ -355,18 +358,18 @@ export default function Home() {
                   <h1 className={`text-3xl font-bold mb-2 ${themeTextMain}`}>Craft the Perfect Prompt.</h1>
                   <p className={`${themeTextMuted} mb-6 text-sm`}>Dump your messy thoughts below. We will optimize it for {mode === 'text' ? 'ChatGPT/Claude' : mode === 'image' ? 'Midjourney/DALL-E' : 'Sora/Runway'}.</p>
                   
-                  <textarea value={input} onChange={(e) => setInput(e.target.value)} placeholder={`What do you want to ${mode === 'text' ? 'write or build' : mode === 'image' ? 'see' : 'direct'}?`} className={`w-full h-32 border rounded-2xl p-5 focus:outline-none focus:ring-2 resize-none mb-4 transition-colors ${themeInputBg} ${mode === 'text' ? 'focus:ring-cyan-500/50' : mode === 'image' ? 'focus:ring-pink-500/50' : 'focus:ring-purple-500/50'}`} />
+                  <textarea maxLength={2000} value={input} onChange={(e) => setInput(e.target.value)} placeholder={`What do you want to ${mode === 'text' ? 'write or build' : mode === 'image' ? 'see' : 'direct'}?`} className={`w-full h-32 border rounded-2xl p-5 focus:outline-none focus:ring-2 resize-none mb-4 transition-colors ${themeInputBg} ${mode === 'text' ? 'focus:ring-cyan-500/50' : mode === 'image' ? 'focus:ring-pink-500/50' : 'focus:ring-purple-500/50'}`} />
                   
                   {mode === 'image' && (
                     <div className="grid grid-cols-2 gap-4 mb-4 animate-in fade-in slide-in-from-top-4">
-                      <div><label className={`text-xs font-bold uppercase tracking-wider mb-2 block ${themeTextMuted}`}>Art Style / Medium</label><input type="text" value={q1} onChange={(e) => setQ1(e.target.value)} placeholder="e.g., 3D Render" className={`w-full border rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-pink-500/50 transition-colors ${themeInputBg}`} /></div>
-                      <div><label className={`text-xs font-bold uppercase tracking-wider mb-2 block ${themeTextMuted}`}>Lighting / Mood</label><input type="text" value={q2} onChange={(e) => setQ2(e.target.value)} placeholder="e.g., Cinematic lighting" className={`w-full border rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-pink-500/50 transition-colors ${themeInputBg}`} /></div>
+                      <div><label className={`text-xs font-bold uppercase tracking-wider mb-2 block ${themeTextMuted}`}>Art Style / Medium</label><input maxLength={300} type="text" value={q1} onChange={(e) => setQ1(e.target.value)} placeholder="e.g., 3D Render" className={`w-full border rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-pink-500/50 transition-colors ${themeInputBg}`} /></div>
+                      <div><label className={`text-xs font-bold uppercase tracking-wider mb-2 block ${themeTextMuted}`}>Lighting / Mood</label><input maxLength={300} type="text" value={q2} onChange={(e) => setQ2(e.target.value)} placeholder="e.g., Cinematic lighting" className={`w-full border rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-pink-500/50 transition-colors ${themeInputBg}`} /></div>
                     </div>
                   )}
                   {mode === 'video' && (
                     <div className="grid grid-cols-2 gap-4 mb-4 animate-in fade-in slide-in-from-top-4">
-                      <div><label className={`text-xs font-bold uppercase tracking-wider mb-2 block ${themeTextMuted}`}>Camera Movement</label><input type="text" value={q1} onChange={(e) => setQ1(e.target.value)} placeholder="e.g., Drone flyover" className={`w-full border rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition-colors ${themeInputBg}`} /></div>
-                      <div><label className={`text-xs font-bold uppercase tracking-wider mb-2 block ${themeTextMuted}`}>Pacing / Vibe</label><input type="text" value={q2} onChange={(e) => setQ2(e.target.value)} placeholder="e.g., Fast-paced" className={`w-full border rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition-colors ${themeInputBg}`} /></div>
+                      <div><label className={`text-xs font-bold uppercase tracking-wider mb-2 block ${themeTextMuted}`}>Camera Movement</label><input maxLength={300} type="text" value={q1} onChange={(e) => setQ1(e.target.value)} placeholder="e.g., Drone flyover" className={`w-full border rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition-colors ${themeInputBg}`} /></div>
+                      <div><label className={`text-xs font-bold uppercase tracking-wider mb-2 block ${themeTextMuted}`}>Pacing / Vibe</label><input maxLength={300} type="text" value={q2} onChange={(e) => setQ2(e.target.value)} placeholder="e.g., Fast-paced" className={`w-full border rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition-colors ${themeInputBg}`} /></div>
                     </div>
                   )}
 

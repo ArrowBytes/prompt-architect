@@ -1,14 +1,48 @@
 import { NextResponse } from 'next/server';
 import OpenAI from 'openai';
+import { createClient } from '@supabase/supabase-js';
+
+const MODES = ['text', 'image', 'video'] as const;
+type Mode = (typeof MODES)[number];
+const MAX_PROMPT_CHARS = 2000;
+const MAX_CONTEXT_CHARS = 1000;
+
+// Only signed-in users may call the OpenAI-backed endpoint.
+async function getUserFromRequest(req: Request) {
+  const token = req.headers.get('authorization')?.replace(/^Bearer\s+/i, '');
+  if (!token) return null;
+  const supabase = createClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+  );
+  const { data, error } = await supabase.auth.getUser(token);
+  return error ? null : data.user;
+}
 
 export async function POST(req: Request) {
   try {
+    const user = await getUserFromRequest(req);
+    if (!user) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
     const openai = new OpenAI({
       apiKey: process.env.OPENAI_API_KEY,
     });
 
     // We now expect 'mode' and 'extraContext' from the frontend
-    const { prompt, mode, extraContext } = await req.json();
+    const body = await req.json().catch(() => null);
+    const prompt: unknown = body?.prompt;
+    const mode: unknown = body?.mode;
+    const extraContext: unknown = body?.extraContext ?? '';
+
+    if (
+      typeof prompt !== 'string' || !prompt.trim() || prompt.length > MAX_PROMPT_CHARS ||
+      typeof extraContext !== 'string' || extraContext.length > MAX_CONTEXT_CHARS ||
+      !MODES.includes(mode as Mode)
+    ) {
+      return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
+    }
 
     let systemPrompt = "";
 
